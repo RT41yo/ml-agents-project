@@ -1,0 +1,9 @@
+{
+  "dataset": "rt41yo/dataset",
+  "download_date": "2026-03-16T00:15:41.213875",
+  "files": [
+    "train.csv",
+    "test.csv"
+  ],
+  "source": "kaggle"
+}

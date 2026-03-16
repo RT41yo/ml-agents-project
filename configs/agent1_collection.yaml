@@ -1,0 +1,25 @@
+sources:
+  # 1. HuggingFace датасет
+  - type: huggingface
+    dataset: "vishnun0027/dga_vs_nondga_domains"
+    split: "train"
+    text_column: "Domain"
+    label_column: "Label"
+
+  # 2. Kaggle датасет
+  - type: kaggle
+    dataset: "rt41yo/dataset"
+    files:
+      - "train.parquet"
+      - "test.parquet"
+    # download_path: "/app/data/raw/kaggle/imdb"
+
+# Настройки вывода
+output:
+  path: "/app/data/raw"
+  format: "csv"                      # csv или parquet
+
+# Настройки MCP
+mcp:
+  huggingface_server: "huggingface"  # из mcp_servers.json
+  kaggle_server: "kaggle"            # из mcp_servers.json

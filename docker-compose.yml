@@ -1,0 +1,36 @@
+services:
+  # Только первый агент (Задание 1)
+  agent1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.agent1
+    container_name: ml-agent1
+    volumes:
+      # Монтируем папки для сохранения данных и отчетов
+      - ./data:/app/data
+      - ./configs:/app/configs
+      - ./reports:/app/reports
+      # Монтируем .env файл с ключами
+      - ./.env:/app/.env
+    environment:
+      # Передаем ключи из .env в контейнер
+      - APIFY_TOKEN=${APIFY_TOKEN}
+      - KAGGLE_USERNAME=${KAGGLE_USERNAME}
+      - KAGGLE_KEY=${KAGGLE_API_TOKEN}
+      - HF_TOKEN=${HF_TOKEN}
+    # Запускаем первого агента
+    command: python /app/scripts/run_agent1.py
+
+  # Для отладки (опционально)
+  debug:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.agent1
+    container_name: ml-debug
+    volumes:
+      - ./data:/app/data
+      - ./configs:/app/configs
+      - ./reports:/app/reports
+      - ./.env:/app/.env
+    # Оставляем контейнер работающим для входа
+    command: tail -f /dev/null

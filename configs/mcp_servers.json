@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "huggingface": {
+      "url": "https://mcp.apify.com",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "kaggle": {
+      "url": "https://mcp.apify.com/?tools=kaggle",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}

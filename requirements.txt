@@ -1,0 +1,17 @@
+# Основные
+pandas
+numpy
+pyyaml
+python-dotenv
+requests
+
+# Для MCP и Apify
+apify-client
+mcp
+
+# Для работы с датасетами
+datasets
+kaggle
+
+# Для тестирования (опционально)
+pytest
